@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>رفيق الدراسة الذكي</title>
+    <style>
+        :root {
+            --primary: #facc15;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --danger: #ef4444;
+            --success: #10b981;
+            --accent: #6366f1;
+            --info: #38bdf8;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-dark);
+            background-attachment: fixed;
+            color: #f8fafc;
+            margin: 0;
+            padding: env(safe-area-inset-top) 15px 40px 15px;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding-top: 20px;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .app-header h1 {
+            font-size: 1.6rem;
+            margin: 0;
+            color: var(--primary);
+        }
+
+        /* تنسيق بنر التنبيهات */
+        .notification-banner {
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid var(--accent);
+            padding: 12px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .exams-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .exam-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .exam-name-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px dashed rgba(250, 204, 21, 0.3);
+            color: white;
+            padding: 5px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            width: 85%;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(239, 68, 68, 0.1);
+            border: none;
+            color: var(--danger);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .main-counter {
+            margin: 15px 0;
+            padding: 5px;
+        }
+
+        .days-value {
+            display: block;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+            text-shadow: 0 0 15px rgba(250, 204, 21, 0.3);
+        }
+
+        .days-label {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .stat-item {
+            background: rgba(0,0,0,0.3);
+            padding: 12px 8px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .stat-item label {
+            display: block;
+            font-size: 0.65rem;
+            color: #94a3b8;
+            margin-bottom: 6px;
+            line-height: 1.2;
+        }
+
+        .stat-item input {
+            background: transparent;
+            border: none;
+            color: #fff;
+            width: 100%;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .time-input-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: bold;
+            direction: ltr;
+        }
+
+        .time-input-group input {
+            width: 35px;
+            padding: 0;
+            font-size: 1rem;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .daily-plan-box {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: right;
+        }
+
+        .plan-title {
+            color: var(--info);
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+            text-align: center;
+        }
+
+        .plan-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+        }
+
+        .plan-value {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .buffer-input-group {
+            margin-top: 10px;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        .buffer-input-group input {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: var(--primary);
+            width: 40px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .date-footer {
+            margin-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 15px;
+        }
+
+        .date-footer input {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        /* تعديل مكان زر الإضافة ليصبح تحت القائمة مباشرة */
+        .list-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+            padding-bottom: 50px;
+        }
+
+        .btn {
+            border: none;
+            padding: 16px;
+            border-radius: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-primary { 
+            background: var(--success); 
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-notif { background: var(--accent); color: white; font-size: 0.75rem; padding: 8px 15px; border-radius: 10px; }
+
+        .modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 25px;
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="app-header">
+        <h1>🎓 رفيق الدراسة الذكي</h1>
+        <p>خطة يومية ذكية لإنهاء مناهجك</p>
+    </div>
+
+    <!-- بنر التنبيهات -->
+    <div id="notifBanner" class="notification-banner">
+        <span>🔔 التنبيهات معطلة حالياً</span>
+        <button onclick="requestNotifPermission()" class="btn btn-notif">تفعيل الآن</button>
+    </div>
+
+    <div id="examsList" class="exams-list"></div>
+
+    <!-- التحكم في القائمة (تحت المواد) -->
+    <div class="list-controls">
+        <button id="addExamBtn" class="btn btn-primary">➕ إضافة مادة جديدة</button>
+        <button id="resetAllBtn" style="background:none; color:#64748b; border:none; font-size:0.75rem; cursor:pointer; text-decoration:underline;">إعادة ضبط كل البيانات</button>
+    </div>
+</div>
+
+<div id="confirmModal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle">تنبيه</h3>
+        <p id="modalMsg"></p>
+        <div style="display:flex; gap:10px; margin-top:20px;">
+            <button onclick="closeModal()" style="flex:1; padding:12px; border-radius:12px; border:none; background:#475569; color:white;">إلغاء</button>
+            <button id="confirmActionBtn" style="flex:1; padding:12px; border-radius:12px; border:none; background:var(--danger); color:white;">تأكيد</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const STORAGE_KEY = "v_final_study_tracker";
+    let exams = [];
+
+    // بيانات التنبيهات
+    const notifMessages = {
+        urgent: ["⚠️ الوقت يداهمك! مادة {name} اقتربت جداً.", "🔥 لا وقت للراحة، {name} على الأبواب!"],
+        query: ["🤔 كم شيت أنجزت اليوم في {name}؟", "📚 مادة {name} تنتظرك، هل بدأت؟"],
+        cheer: ["💪 بطل! استمر في دراسة {name}.", "🚀 النجاح يتطلب صبراً ومجهوداً!"]
+    };
+
+    function save() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(exams));
+    }
+
+    function load() {
+        const data = localStorage.getItem(STORAGE_KEY);
+        exams = data ? JSON.parse(data) : [];
+        if(exams.length === 0) {
+            exams = [{ 
+                id: Date.now(), 
+                name: "مادة الرياضيات", 
+                date: new Date(Date.now() + 864000000).toISOString().split('T')[0],
+                sheets: 10,
+                hours: 15,
+                minutes: 0,
+                bufferDays: 2 
+            }];
+            save();
+        }
+    }
+
+    function getDays(date) {
+        const diff = new Date(date).setHours(0,0,0,0) - new Date().setHours(0,0,0,0);
+        return Math.ceil(diff / 86400000);
+    }
+
+    function calculateDailyTarget(exam) {
+        const totalDays = getDays(exam.date);
+        const studyDays = totalDays - (exam.bufferDays || 0);
+        
+        if (studyDays <= 0) return { sheets: "انتهى الوقت", time: "انتهى الوقت" };
+        
+        const totalMinutes = (parseInt(exam.hours) || 0) * 60 + (parseInt(exam.minutes) || 0);
+        const dailyMinutes = totalMinutes / studyDays;
+        const dailySheets = (parseInt(exam.sheets) || 0) / studyDays;
+
+        const h = Math.floor(dailyMinutes / 60);
+        const m = Math.round(dailyMinutes % 60);
+        
+        return {
+            sheets: dailySheets.toFixed(1),
+            time: `${h} س و ${m} د`
+        };
+    }
+
+    function formatTimeValue(val) {
+        return String(val).padStart(2, '0');
+    }
+
+    // تفعيل التنبيهات
+    window.requestNotifPermission = () => {
+        if (!("Notification" in window)) return;
+        Notification.requestPermission().then(permission => {
+            if (permission === "granted") {
+                document.getElementById('notifBanner').style.display = 'none';
+                startNotificationLoop();
+            }
+        });
+    };
+
+    function startNotificationLoop() {
+        // تنبيه كل 4 ساعات (محاكاة)
+        setInterval(() => {
+            if(exams.length === 0) return;
+            const nearest = exams[0];
+            const types = ['urgent', 'query', 'cheer'];
+            const type = types[Math.floor(Math.random() * types.length)];
+            const msg = notifMessages[type][Math.floor(Math.random() * notifMessages[type].length)].replace('{name}', nearest.name);
+            new Notification("تذكير المذاكرة", { body: msg, icon: "https://cdn-icons-png.flaticon.com/512/2997/2997300.png" });
+        }, 14400000);
+    }
+
+    function render() {
+        const list = document.getElementById('examsList');
+        list.innerHTML = '';
+        
+        exams.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+        exams.forEach(exam => {
+            const days = getDays(exam.date);
+            const targets = calculateDailyTarget(exam);
+            const card = document.createElement('div');
+            card.className = 'exam-card';
+            
+            let daysDisplay = days < 0 ? "✓" : days;
+            let labelDisplay = days < 0 ? "تم الامتحان" : days === 0 ? "اليوم هو الامتحان!" : "أيام متبقية";
+            let daysColor = days <= 3 && days >= 0 ? "var(--danger)" : "var(--primary)";
+
+            card.innerHTML = `
+                <button class="delete-btn" onclick="deleteExam('${exam.id}')">✕</button>
+                
+                <div class="card-header">
+                    <input type="text" class="exam-name-input" value="${exam.name}" onchange="updateExam('${exam.id}', 'name', this.value)" placeholder="اسم المادة">
+                </div>
+
+                <div class="main-counter">
+                    <span class="days-value" style="color: ${daysColor}">${daysDisplay}</span>
+                    <div class="days-label">${labelDisplay}</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <label>عدد الشيتات المتبقية</label>
+                        <input type="number" value="${exam.sheets || 0}" onchange="updateExam('${exam.id}', 'sheets', this.value)">
+                    </div>
+                    <div class="stat-item">
+                        <label>عدد ساعات المحاضرات المتبقية</label>
+                        <div class="time-input-group">
+                            <input type="number" value="${formatTimeValue(exam.hours || 0)}" 
+                                onchange="updateExam('${exam.id}', 'hours', this.value)" min="0" max="999">
+                            <span>:</span>
+                            <input type="number" value="${formatTimeValue(exam.minutes || 0)}" 
+                                onchange="updateExam('${exam.id}', 'minutes', this.value)" min="0" max="59">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="daily-plan-box">
+                    <span class="plan-title">🎯 المطلوب منك يومياً للإنجاز</span>
+                    <div class="plan-item">
+                        <span>دراسة شيتات:</span>
+                        <span class="plan-value">${targets.sheets} شيت</span>
+                    </div>
+                    <div class="plan-item">
+                        <span>حضور محاضرات:</span>
+                        <span class="plan-value">${targets.time}</span>
+                    </div>
+                    
+                    <div class="buffer-input-group">
+                        أريد الانتهاء قبل الامتحان بـ 
+                        <input type="number" value="${exam.bufferDays || 0}" onchange="updateExam('${exam.id}', 'bufferDays', this.value)"> 
+                        أيام
+                    </div>
+                </div>
+
+                <div class="date-footer">
+                    <label style="font-size:0.7rem; color:#94a3b8; display:block; margin-bottom:5px;">موعد الامتحان:</label>
+                    <input type="date" value="${exam.date}" onchange="updateExam('${exam.id}', 'date', this.value)">
+                </div>
+            `;
+            list.appendChild(card);
+        });
+
+        // التحقق من حالة التنبيهات في كل مرة يتم فيها العرض
+        if (Notification.permission === "granted") {
+            document.getElementById('notifBanner').style.display = 'none';
+        }
+    }
+
+    window.updateExam = (id, field, val) => {
+        const idx = exams.findIndex(e => e.id == id);
+        let numericVal = val;
+        
+        if(field === 'minutes') {
+            numericVal = Math.min(59, Math.max(0, parseInt(val) || 0));
+        } else if (field === 'hours' || field === 'sheets' || field === 'bufferDays') {
+            numericVal = Math.max(0, parseInt(val) || 0);
+        }
+
+        exams[idx][field] = (field === 'name' || field === 'date') ? val : numericVal;
+        save();
+        render(); 
+    };
+
+    window.deleteExam = (id) => {
+        showModal('حذف مادة', 'هل تريد حذف هذه المادة؟', () => {
+            exams = exams.filter(e => e.id != id);
+            save();
+            render();
+        });
+    };
+
+    const modal = document.getElementById('confirmModal');
+    let onConfirm = null;
+    function showModal(title, msg, action) {
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalMsg').innerText = msg;
+        modal.style.display = 'flex';
+        onConfirm = action;
+    }
+    function closeModal() { modal.style.display = 'none'; }
+    document.getElementById('confirmActionBtn').onclick = () => { onConfirm(); closeModal(); };
+
+    document.getElementById('addExamBtn').onclick = () => {
+        const newId = Date.now();
+        exams.push({ 
+            id: newId, 
+            name: "", 
+            date: new Date().toISOString().split('T')[0], 
+            sheets: 0, 
+            hours: 0, 
+            minutes: 0,
+            bufferDays: 1 
+        });
+        save();
+        render();
+        // تمرير تلقائي لآخر مادة مضافة
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    };
+
+    document.getElementById('resetAllBtn').onclick = () => {
+        showModal('تنبيه', 'سيتم مسح كل شيء، هل أنت متأكد؟', () => {
+            exams = [];
+            save();
+            render();
+        });
+    };
+
+    load();
+    render();
+    if(Notification.permission === "granted") startNotificationLoop();
+</script>
+</body>
+</html>
