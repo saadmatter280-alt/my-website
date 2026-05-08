@@ -15,13 +15,13 @@
             --info: #38bdf8;
             --warning: #f59e0b;
         }
-
+ 
         * {
             box-sizing: border-box;
             font-family: system-ui, -apple-system, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-
+ 
         body {
             background: var(--bg-dark);
             background-attachment: fixed;
@@ -30,24 +30,24 @@
             padding: env(safe-area-inset-top) 15px 40px 15px;
             min-height: 100vh;
         }
-
+ 
         .app-container {
             max-width: 600px;
             margin: 0 auto;
             padding-top: 20px;
         }
-
+ 
         .app-header {
             text-align: center;
             margin-bottom: 25px;
         }
-
+ 
         .app-header h1 {
             font-size: 1.8rem;
             margin: 0;
             color: var(--primary);
         }
-
+ 
         .notification-banner {
             background: rgba(99, 102, 241, 0.2);
             border: 1px solid var(--accent);
@@ -61,14 +61,14 @@
             flex-wrap: wrap;
             gap: 10px;
         }
-
+ 
         .exams-list {
             display: flex;
             flex-direction: column;
             gap: 25px;
             margin-bottom: 40px;
         }
-
+ 
         .exam-card {
             background: var(--card-bg);
             backdrop-filter: blur(12px);
@@ -81,12 +81,12 @@
             text-align: center;
             animation: slideIn 0.3s ease-out;
         }
-
+ 
         @keyframes slideIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
+ 
         .card-header {
             display: flex;
             flex-direction: column;
@@ -94,7 +94,7 @@
             gap: 10px;
             margin-bottom: 10px;
         }
-
+ 
         .exam-name-input {
             background: transparent;
             border: none;
@@ -106,7 +106,7 @@
             font-size: 1.4rem;
             width: 85%;
         }
-
+ 
         .delete-btn {
             position: absolute;
             top: 15px;
@@ -120,12 +120,12 @@
             cursor: pointer;
             font-size: 1.2rem;
         }
-
+ 
         .main-counter {
             margin: 15px 0;
             padding: 5px;
         }
-
+ 
         .days-value {
             display: block;
             font-size: 4rem;
@@ -134,21 +134,21 @@
             line-height: 1;
             text-shadow: 0 0 15px rgba(250, 204, 21, 0.3);
         }
-
+ 
         .days-label {
             font-size: 1rem;
             color: #94a3b8;
             font-weight: bold;
             margin-top: 5px;
         }
-
+ 
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr 1.2fr;
             gap: 15px;
             margin: 20px 0;
         }
-
+ 
         .stat-item {
             background: rgba(0,0,0,0.4);
             padding: 15px 10px;
@@ -158,7 +158,7 @@
             flex-direction: column;
             justify-content: center;
         }
-
+ 
         .stat-item label {
             display: block;
             font-size: 0.8rem;
@@ -166,7 +166,7 @@
             margin-bottom: 8px;
             font-weight: bold;
         }
-
+ 
         .stat-item input {
             background: transparent;
             border: none;
@@ -176,7 +176,7 @@
             font-size: 1.3rem;
             font-weight: bold;
         }
-
+ 
         .time-input-group {
             display: flex;
             align-items: center;
@@ -187,7 +187,7 @@
             font-weight: bold;
             direction: ltr;
         }
-
+ 
         .time-input-group input {
             width: 55px;
             padding: 8px;
@@ -198,7 +198,7 @@
             border: 1px solid rgba(250,204,21,0.4);
             border-radius: 12px;
         }
-
+ 
         .progress-stats {
             display: flex;
             justify-content: space-between;
@@ -230,7 +230,7 @@
         }
         .achieved-value { color: var(--success); }
         .remaining-value { color: var(--warning); }
-
+ 
         .daily-plan-box {
             background: rgba(99, 102, 241, 0.15);
             border: 1px solid rgba(99, 102, 241, 0.3);
@@ -239,7 +239,7 @@
             margin-bottom: 15px;
             text-align: right;
         }
-
+ 
         .progress-section {
             background: rgba(16, 185, 129, 0.1);
             border: 1px solid rgba(16, 185, 129, 0.3);
@@ -248,7 +248,7 @@
             margin-top: 0;
             margin-bottom: 15px;
         }
-
+ 
         .plan-title {
             color: var(--info);
             font-size: 0.85rem;
@@ -257,27 +257,27 @@
             display: block;
             text-align: center;
         }
-
+ 
         .plan-item {
             display: flex;
             justify-content: space-between;
             font-size: 0.95rem;
             margin-bottom: 8px;
         }
-
+ 
         .plan-value {
             color: var(--success);
             font-weight: bold;
             font-size: 1rem;
         }
-
+ 
         .buffer-input-group {
             margin-top: 12px;
             font-size: 0.8rem;
             color: #94a3b8;
             text-align: center;
         }
-
+ 
         .buffer-input-group input {
             background: #0f172a;
             border: 1px solid #334155;
@@ -287,7 +287,7 @@
             text-align: center;
             padding: 5px;
         }
-
+ 
         .progress-title {
             color: var(--success);
             font-size: 0.9rem;
@@ -298,25 +298,25 @@
             justify-content: center;
             gap: 8px;
         }
-
+ 
         .progress-inputs {
             display: flex;
             flex-direction: column;
             gap: 12px;
             margin-bottom: 12px;
         }
-
+ 
         .time-row {
             display: flex;
             gap: 12px;
             justify-content: center;
         }
-
+ 
         .sheets-row {
             display: flex;
             justify-content: center;
         }
-
+ 
         .progress-field {
             background: #0f172a;
             padding: 10px 12px;
@@ -327,13 +327,13 @@
             flex: 1;
             min-width: 110px;
         }
-
+ 
         .progress-field label {
             font-size: 0.8rem;
             color: #94a3b8;
             font-weight: bold;
         }
-
+ 
         .progress-field input {
             background: transparent;
             border: none;
@@ -343,7 +343,7 @@
             font-size: 1.1rem;
             font-weight: bold;
         }
-
+ 
         .submit-progress-btn {
             background: var(--success);
             border: none;
@@ -356,7 +356,7 @@
             width: 100%;
             margin-top: 12px;
         }
-
+ 
         .undo-progress-btn {
             background: rgba(245, 158, 11, 0.2);
             border: 1px solid var(--warning);
@@ -373,13 +373,13 @@
             gap: 6px;
             font-weight: bold;
         }
-
+ 
         .date-footer {
             margin-top: 15px;
             border-top: 1px solid rgba(255,255,255,0.08);
             padding-top: 15px;
         }
-
+ 
         .date-footer input {
             background: #0f172a;
             border: 1px solid #334155;
@@ -388,7 +388,7 @@
             border-radius: 16px;
             font-size: 0.9rem;
         }
-
+ 
         .list-controls {
             display: flex;
             flex-direction: column;
@@ -396,7 +396,7 @@
             margin-top: 20px;
             padding-bottom: 50px;
         }
-
+ 
         .btn {
             border: none;
             padding: 16px;
@@ -406,7 +406,7 @@
             transition: all 0.2s;
             font-size: 1rem;
         }
-
+ 
         .btn-primary { 
             background: var(--success); 
             color: white;
@@ -414,9 +414,9 @@
         }
         
         .btn-primary:active { transform: scale(0.98); }
-
+ 
         .btn-notif { background: var(--accent); color: white; font-size: 0.85rem; padding: 8px 15px; border-radius: 12px; }
-
+ 
         .modal {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -427,7 +427,7 @@
             z-index: 1000;
             padding: 20px;
         }
-
+ 
         .modal-content {
             background: #1e293b;
             padding: 25px;
@@ -436,7 +436,7 @@
             width: 100%;
             max-width: 350px;
         }
-
+ 
         .toast-msg {
             position: fixed;
             bottom: 30px;
@@ -451,7 +451,7 @@
             animation: fadeOut 2s ease forwards;
             font-weight: bold;
         }
-
+ 
         @keyframes fadeOut {
             0% { opacity: 1; }
             70% { opacity: 1; }
@@ -460,26 +460,26 @@
     </style>
 </head>
 <body>
-
+ 
 <div class="app-container">
     <div class="app-header">
         <h1>🎓 رفيق الدراسة الذكي</h1>
         <p>سجل تقدمك اليومي وسيُخصم تلقائياً</p>
     </div>
-
+ 
     <div id="notifBanner" class="notification-banner">
         <span>🔔 فعل الإشعارات لتصلك تذكيرات يومية</span>
         <button onclick="requestNotifPermission()" class="btn btn-notif">تفعيل الإشعارات</button>
     </div>
-
+ 
     <div id="examsList" class="exams-list"></div>
-
+ 
     <div class="list-controls">
         <button id="addExamBtn" class="btn btn-primary">➕ إضافة مادة جديدة</button>
         <button id="resetAllBtn" style="background:none; color:#64748b; border:none; font-size:0.8rem; cursor:pointer; text-decoration:underline;">إعادة ضبط كل البيانات</button>
     </div>
 </div>
-
+ 
 <div id="confirmModal" class="modal">
     <div class="modal-content">
         <h3 id="modalTitle">تنبيه</h3>
@@ -490,32 +490,31 @@
         </div>
     </div>
 </div>
-
+ 
 <script>
     const STORAGE_KEY = "v_final_study_tracker_v5";
     let exams = [];
     let progressHistory = {};
-
-    // مصفوفة ألوان للمواد المختلفة
+ 
     const cardColors = [
-        { border: 'rgba(250, 204, 21, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#facc15', shadow: 'rgba(250, 204, 21, 0.2)' },  // أصفر
-        { border: 'rgba(99, 102, 241, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#6366f1', shadow: 'rgba(99, 102, 241, 0.2)' },  // بنفسجي
-        { border: 'rgba(16, 185, 129, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#10b981', shadow: 'rgba(16, 185, 129, 0.2)' },  // أخضر
-        { border: 'rgba(239, 68, 68, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#ef4444', shadow: 'rgba(239, 68, 68, 0.2)' },    // أحمر
-        { border: 'rgba(56, 189, 248, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#38bdf8', shadow: 'rgba(56, 189, 248, 0.2)' },  // أزرق فاتح
-        { border: 'rgba(245, 158, 11, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#f59e0b', shadow: 'rgba(245, 158, 11, 0.2)' },  // برتقالي
-        { border: 'rgba(168, 85, 247, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#a855f7', shadow: 'rgba(168, 85, 247, 0.2)' },  // بنفسجي فاتح
-        { border: 'rgba(236, 72, 153, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#ec4899', shadow: 'rgba(236, 72, 153, 0.2)' },  // وردي
+        { border: 'rgba(250, 204, 21, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#facc15', shadow: 'rgba(250, 204, 21, 0.2)' },
+        { border: 'rgba(99, 102, 241, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#6366f1', shadow: 'rgba(99, 102, 241, 0.2)' },
+        { border: 'rgba(16, 185, 129, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#10b981', shadow: 'rgba(16, 185, 129, 0.2)' },
+        { border: 'rgba(239, 68, 68, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#ef4444', shadow: 'rgba(239, 68, 68, 0.2)' },
+        { border: 'rgba(56, 189, 248, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#38bdf8', shadow: 'rgba(56, 189, 248, 0.2)' },
+        { border: 'rgba(245, 158, 11, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#f59e0b', shadow: 'rgba(245, 158, 11, 0.2)' },
+        { border: 'rgba(168, 85, 247, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#a855f7', shadow: 'rgba(168, 85, 247, 0.2)' },
+        { border: 'rgba(236, 72, 153, 0.6)', bg: 'rgba(30, 41, 59, 0.7)', accent: '#ec4899', shadow: 'rgba(236, 72, 153, 0.2)' },
     ];
-
+ 
     function getCardColor(index) {
         return cardColors[index % cardColors.length];
     }
-
+ 
     function save() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(exams));
     }
-
+ 
     function load() {
         const data = localStorage.getItem(STORAGE_KEY);
         exams = data ? JSON.parse(data) : [];
@@ -539,29 +538,29 @@
             if (!progressHistory[exam.id]) progressHistory[exam.id] = [];
         });
     }
-
+ 
     function getDays(date) {
         const diff = new Date(date).setHours(0,0,0,0) - new Date().setHours(0,0,0,0);
         return Math.ceil(diff / 86400000);
     }
-
+ 
     function getRemainingSheets(exam) {
         return Math.max(0, (parseInt(exam.sheets) || 0) - (parseInt(exam.studiedSheets) || 0));
     }
-
+ 
     function getRemainingMinutes(exam) {
         const totalMinutes = ((parseInt(exam.hours) || 0) * 60) + (parseInt(exam.minutes) || 0);
         const studiedMinutes = ((parseInt(exam.studiedHours) || 0) * 60) + (parseInt(exam.studiedMinutes) || 0);
         return Math.max(0, totalMinutes - studiedMinutes);
     }
-
+ 
     function getRemainingHoursAndMinutes(exam) {
         let remMinutes = getRemainingMinutes(exam);
         let h = Math.floor(remMinutes / 60);
         let m = remMinutes % 60;
         return { hours: h, minutes: m };
     }
-
+ 
     function calculateDailyTarget(exam) {
         const totalDays = getDays(exam.date);
         const studyDays = totalDays - (exam.bufferDays || 0);
@@ -574,11 +573,11 @@
         const m = Math.round(dailyMinutes % 60);
         return { sheets: dailySheets.toFixed(1), time: `${h} س و ${m} د` };
     }
-
+ 
     function formatTimeValue(val) {
         return String(val).padStart(2, '0');
     }
-
+ 
     function recordProgress(examId, studiedSheets, studiedHours, studiedMinutes) {
         const idx = exams.findIndex(e => e.id == examId);
         if (idx === -1) return false;
@@ -614,45 +613,42 @@
         save();
         return true;
     }
-
-    // ===== إصلاح زر الرجوع في أندرويد =====
+ 
     const modal = document.getElementById('confirmModal');
     let onConfirm = null;
-
+ 
     function showModal(title, msg, action) {
         document.getElementById('modalTitle').innerText = title;
         document.getElementById('modalMsg').innerText = msg;
         modal.style.display = 'flex';
         onConfirm = action;
-        
-        history.pushState({ modalOpen: true }, '');
+        // ✅ الإصلاح: لا نستخدم history.pushState هنا لتجنب مشاكل GoNative
     }
-
+ 
+    // ✅ دالة إغلاق بسيطة بدون history manipulation
     window.closeModal = function() {
         modal.style.display = 'none';
         onConfirm = null;
-        if (history.state && history.state.modalOpen) {
-            history.back();
+    };
+ 
+    // ✅ زر التأكيد: ينفذ الأمر ويغلق مباشرة بدون أي تعقيد
+    document.getElementById('confirmActionBtn').onclick = () => { 
+        if(onConfirm) {
+            const actionToRun = onConfirm;
+            onConfirm = null;
+            modal.style.display = 'none'; // أغلق الـ modal فوراً
+            actionToRun();               // ثم نفذ الأمر
         }
     };
-
+ 
+    // ✅ زر الرجوع في الهاتف: يغلق الـ modal لو كان مفتوحاً
     window.addEventListener('popstate', function(e) {
         if (modal.style.display === 'flex') {
             modal.style.display = 'none';
             onConfirm = null;
         }
     });
-    // ===== نهاية الإصلاح =====
-
-    document.getElementById('confirmActionBtn').onclick = () => { 
-        if(onConfirm) {
-            const actionToRun = onConfirm;
-            onConfirm = null;
-            actionToRun();
-            closeModal(); 
-        }
-    };
-
+ 
     function undoProgressWithConfirm(examId) {
         const idx = exams.findIndex(e => e.id == examId);
         if (idx === -1) return;
@@ -670,7 +666,7 @@
             showToast("تم التراجع عن آخر إضافة");
         });
     }
-
+ 
     function showToast(msg) {
         let toast = document.createElement('div');
         toast.className = 'toast-msg';
@@ -678,7 +674,7 @@
         document.body.appendChild(toast);
         setTimeout(() => toast.remove(), 2000);
     }
-
+ 
     window.requestNotifPermission = () => {
         if (!("Notification" in window)) {
             showToast("المتصفح لا يدعم الإشعارات");
@@ -695,7 +691,7 @@
             }
         });
     };
-
+ 
     function sendProgressQuestion(examName) {
         if (Notification.permission !== "granted") return;
         const notifMessages = {
@@ -704,7 +700,7 @@
         const queryMsg = notifMessages.query[Math.floor(Math.random() * notifMessages.query.length)].replace('{name}', examName);
         new Notification("سجل تقدمك اليومي", { body: queryMsg, icon: "https://cdn-icons-png.flaticon.com/512/2997/2997300.png" });
     }
-
+ 
     let notificationInterval = null;
     function startNotificationLoop() {
         if (notificationInterval) clearInterval(notificationInterval);
@@ -743,13 +739,13 @@
             }
         }, evening.getTime() - now.getTime());
     }
-
+ 
     function render() {
         const list = document.getElementById('examsList');
         list.innerHTML = '';
         
         exams.sort((a, b) => new Date(a.date) - new Date(b.date));
-
+ 
         exams.forEach((exam, index) => {
             const days = getDays(exam.date);
             const targets = calculateDailyTarget(exam);
@@ -763,7 +759,7 @@
             let daysDisplay = days < 0 ? "✓" : days;
             let labelDisplay = days < 0 ? "تم الامتحان" : days === 0 ? "اليوم هو الامتحان!" : "أيام متبقية";
             let daysColor = days <= 3 && days >= 0 ? "var(--danger)" : colorScheme.accent;
-
+ 
             const card = document.createElement('div');
             card.className = 'exam-card';
             card.style.cssText = `
@@ -777,12 +773,12 @@
                 <div class="card-header">
                     <input type="text" class="exam-name-input" value="${exam.name}" onchange="updateExam('${exam.id}', 'name', this.value)" placeholder="اسم المادة" style="border-bottom-color: ${colorScheme.accent}; color: ${colorScheme.accent};">
                 </div>
-
+ 
                 <div class="main-counter">
                     <span class="days-value" style="color: ${daysColor}; text-shadow: 0 0 15px ${colorScheme.shadow};">${daysDisplay}</span>
                     <div class="days-label">${labelDisplay}</div>
                 </div>
-
+ 
                 <div class="stats-grid">
                     <div class="stat-item" style="border-color: ${colorScheme.border};">
                         <label>إجمالي الشيتات المطلوبة</label>
@@ -817,7 +813,7 @@
                         </div>
                     </div>
                 </div>
-
+ 
                 <div class="daily-plan-box" style="border-color: ${colorScheme.border};">
                     <span class="plan-title">المطلوب منك يومياً للإنجاز (حسب المتبقي)</span>
                     <div class="plan-item">
@@ -834,7 +830,7 @@
                         أيام
                     </div>
                 </div>
-
+ 
                 <div class="progress-section" style="border-color: ${colorScheme.border};">
                     <div class="progress-title" style="color: ${colorScheme.accent};">
                         <span>✨ سجل ما درسته اليوم (سيُخصم تلقائياً)</span>
@@ -842,12 +838,12 @@
                     <div class="progress-inputs">
                         <div class="time-row">
                             <div class="progress-field">
-                                <label>⏱ ساعات</label>
-                                <input type="number" id="dailyHours_${exam.id}" placeholder="0" min="0" value="0">
-                            </div>
-                            <div class="progress-field">
                                 <label>⏱ دقائق</label>
                                 <input type="number" id="dailyMins_${exam.id}" placeholder="0" min="0" max="59" value="0">
+                            </div>
+                            <div class="progress-field">
+                                <label>⏱ ساعات</label>
+                                <input type="number" id="dailyHours_${exam.id}" placeholder="0" min="0" value="0">
                             </div>
                         </div>
                         <div class="sheets-row">
@@ -860,7 +856,7 @@
                     <button class="submit-progress-btn" onclick="submitProgress('${exam.id}')" style="background: ${colorScheme.accent};">✅ تسجيل التقدم وخصمه</button>
                     <button class="undo-progress-btn" onclick="undoProgressWithConfirm('${exam.id}')">↩️ تراجع</button>
                 </div>
-
+ 
                 <div class="date-footer">
                     <label style="font-size:0.8rem; color:#94a3b8; display:block; margin-bottom:8px;">📅 موعد الامتحان:</label>
                     <input type="date" value="${exam.date}" onchange="updateExam('${exam.id}', 'date', this.value)" style="border-color: ${colorScheme.border};">
@@ -868,13 +864,13 @@
             `;
             list.appendChild(card);
         });
-
+ 
         if (Notification.permission === "granted") {
             const banner = document.getElementById('notifBanner');
             if (banner) banner.style.display = 'none';
         }
     }
-
+ 
     window.updateExamTime = (id, field, val) => {
         const idx = exams.findIndex(e => e.id == id);
         if (idx === -1) return;
@@ -890,7 +886,7 @@
         save();
         render();
     };
-
+ 
     window.updateExam = (id, field, val) => {
         const idx = exams.findIndex(e => e.id == id);
         if (idx === -1) return;
@@ -908,7 +904,7 @@
         save();
         render();
     };
-
+ 
     window.submitProgress = (examId) => {
         const idx = exams.findIndex(e => e.id == examId);
         if (idx === -1) return;
@@ -946,7 +942,7 @@
             }
         }
     };
-
+ 
     window.deleteExam = (id) => {
         showModal('حذف مادة', 'هل تريد حذف هذه المادة وجميع تقدمها؟', () => {
             exams = exams.filter(e => e.id != id);
@@ -955,7 +951,7 @@
             render();
         });
     };
-
+ 
     document.getElementById('addExamBtn').onclick = () => {
         const newId = Date.now();
         exams.push({ 
@@ -976,7 +972,7 @@
         render();
         window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
     };
-
+ 
     document.getElementById('resetAllBtn').onclick = () => {
         showModal('تنبيه', 'سيتم مسح كل المواد والتقدم، هل أنت متأكد؟', () => {
             exams = [];
@@ -985,7 +981,7 @@
             render();
         });
     };
-
+ 
     load();
     render();
     if (Notification.permission === "granted") {
